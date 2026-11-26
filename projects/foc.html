@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOC motor control — Phan Huu Dat</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<header><h1 style="font-size:26px;letter-spacing:3px">FOC motor control</h1><div class="sub">STM32G431 · AS5047P encoder · SPI DMA</div><nav><a href="../index.html">← All projects</a> · <a href="../cv.pdf">CV</a></nav></header>
+<h2>Problem</h2><p>Smooth, closed-loop control of a BLDC/PMSM motor with an absolute magnetic encoder, with safe behavior when sensor data goes bad.</p>
+<figure><!-- <img src="../img/foc-bench.jpg" alt="FOC test bench"> -->[Photo / video: motor test bench]</figure>
+<h2>What I built</h2><ul>
+<li>Current control loop at a nominal 16 kHz; encoder sampling over SPI DMA at a nominal 10 kHz.</li>
+<li>Forced-angle current control and electrical-angle calibration.</li>
+<li>Encoder-feedback speed control and cogging-torque feed-forward compensation.</li>
+<li>Data validity and freshness checks, bounded service routines and fault-triggered PWM shutdown.</li></ul>
+<h2>Result</h2><p>Runs on target hardware; development is ongoing.</p>
+<footer>Freelance project · client source code is not public · <a href="../index.html">Back</a></footer></div></body></html>

@@ -1,0 +1,20 @@
+:root{--ink:#111;--mute:#555;--line:#ddd;--bg:#fafaf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+header{text-align:center;border-bottom:1px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+h1{font-weight:400;letter-spacing:5px;font-size:34px;margin:0}
+.sub{letter-spacing:3px;color:var(--mute);font-size:13px;margin-top:6px;text-transform:uppercase}
+nav{margin-top:14px;font-size:15px}nav a{margin:0 10px}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}a:hover{text-decoration-color:var(--ink)}
+h2{font-size:14px;letter-spacing:2.5px;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;margin:40px 0 16px}
+.card{display:block;text-decoration:none;border:1px solid var(--line);background:#fff;padding:18px 20px;margin-bottom:14px;transition:border-color .15s}
+.card:hover{border-color:var(--ink)}
+.card h3{margin:0 0 4px;font-size:19px}
+.tech{font-style:italic;color:var(--mute);font-size:14px}
+.card p{margin:8px 0 0;font-size:15.5px}
+figure{margin:22px 0;border:1px dashed #bbb;background:#fff;padding:40px 16px;text-align:center;color:var(--mute);font-style:italic;font-size:14px}
+figure img{max-width:100%;display:block;margin:auto}
+.meta{color:var(--mute);font-size:14px;font-style:italic;text-align:center;margin-top:-20px;margin-bottom:30px}
+footer{margin-top:60px;text-align:center;color:var(--mute);font-size:13px}
+li{margin:4px 0}
