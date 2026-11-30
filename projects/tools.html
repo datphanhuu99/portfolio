@@ -1,14 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ECU configuration & diagnostic tools — Phan Huu Dat</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
-<header><h1 style="font-size:28px">ECU configuration & diagnostic tools</h1><div class="sub">Python · Textual · FastAPI · React/TypeScript · PostgreSQL · Docker</div><nav><a href="../index.html">← All projects</a> · <a href="../cv.pdf">CV</a></nav></header>
-<h2>Problem</h2><p>Developing and debugging firmware is slow when every message must be hand-crafted. These tools make ECU communication visible and configurable.</p>
-<h2>UART diagnostic TUI</h2><ul>
-<li>Terminal UI (Python/Textual) with UART TX/RX, timestamped logs and presets.</li>
-<li>Messages defined in YAML: forms are generated automatically and payloads packed/parsed with enum mapping.</li>
-<li>COBS + CRC16 frame codec shared with the firmware protocol.</li></ul>
-<figure><!-- <img src="../img/uart-tui.png" alt="UART TUI screenshot"> -->[Screenshot: UART TUI]</figure>
-<h2>Configuration &amp; telemetry web platform</h2><ul>
-<li>Backend: FastAPI, Pydantic, SQLModel, pyserial; PostgreSQL.</li>
-<li>Frontend: React, TypeScript, Vite; deployed with Docker Compose.</li></ul>
-<figure><!-- <img src="../img/web-platform.png" alt="Web platform screenshot"> -->[Screenshot: web platform]</figure>
-<footer>Side project · source code is not public · <a href="../index.html">Back</a></footer></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECU configuration &amp; diagnostic tools — Phan Huu Dat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail">
+<div class="wrap">
+<a class="back" href="../index.html">← All projects</a>
+
+<header>
+  <h1>ECU configuration &amp; diagnostic tools</h1>
+  <ul class="tags"><li>Python</li><li>Textual</li><li>FastAPI</li><li>React/TypeScript</li><li>PostgreSQL</li><li>Docker</li></ul>
+</header>
+
+<h2><span class="n">01</span> / Problem</h2>
+<p>Developing and debugging firmware is slow when every message must be hand-crafted. These tools make ECU communication visible and configurable.</p>
+
+<h2><span class="n">02</span> / UART diagnostic TUI</h2>
+<ul>
+  <li>Terminal UI (Python/Textual) with UART TX/RX, timestamped logs and presets.</li>
+  <li>Messages defined in YAML: forms are generated automatically and payloads packed/parsed with enum mapping.</li>
+  <li>COBS + CRC16 frame codec shared with the firmware protocol.</li>
+</ul>
+<figure class="ph"><!-- <img src="../img/uart-tui.png" alt="UART TUI screenshot"> -->[ Screenshot: UART TUI ]</figure>
+
+<h2><span class="n">03</span> / Configuration &amp; telemetry web platform</h2>
+<ul>
+  <li>Backend: FastAPI, Pydantic, SQLModel, pyserial; PostgreSQL.</li>
+  <li>Frontend: React, TypeScript, Vite; deployed with Docker Compose.</li>
+</ul>
+<figure class="ph"><!-- <img src="../img/web-platform.png" alt="Web platform screenshot"> -->[ Screenshot: web platform ]</figure>
+
+<footer><span>Side project · source code is not public</span><span><a href="../index.html">All projects</a> · <a href="../cv.pdf">CV</a></span></footer>
+</div>
+</body>
+</html>

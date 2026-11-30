@@ -1,18 +1,47 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Multi-MCU ECU system — Phan Huu Dat</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
-<header><h1 style="font-size:28px">Multi-MCU ECU system</h1><div class="sub">STM32F413 · STM32F105 · FreeRTOS · CAN · UART · SPI · I2C</div><nav><a href="../index.html">← All projects</a> · <a href="../cv.pdf">CV</a></nav></header>
-<h2>Problem</h2><p>A vehicle platform needed a core controller to coordinate sensors, storage and PC communication, plus a separate power controller to monitor the battery and switch power and lighting — both robust to communication errors and faults.</p>
-<figure><!-- <img src="../img/ecu-board.jpg" alt="ECU boards"> -->[Photo: ECU boards on the bench]</figure>
-<h2>Architecture</h2><ul>
-<li><b>ECU Core</b> — STM32F413 on CMSIS-RTOS2/FreeRTOS: task scheduling, PC serial link, dual CAN, IMU, EEPROM storage and application health monitoring.</li>
-<li><b>Power ECU</b> — STM32F105 bare-metal: BQ34Z100-R2 fuel gauge over I2C, power and lighting control commanded over CAN.</li>
-<li>Layered <b>App / Components / Platform</b> structure; HAL and peripheral callbacks isolated in the Platform layer.</li></ul>
-<figure><!-- <img src="../img/ecu-architecture.png" alt="Architecture diagram"> -->[Diagram: system architecture]</figure>
-<h2>What I built</h2><ul>
-<li>UART DMA transport with COBS framing and CRC for reliable PC communication.</li>
-<li>CAN1/CAN2 messaging and SPI drivers for IMU and EEPROM.</li>
-<li>External watchdog (TPS3850), degraded-mode startup and centralized fault handling.</li>
-<li>Fuel-gauge telemetry, configuration and calibration with Data Flash transactions and readback verification.</li>
-<li>Host-side unit tests built with CMake.</li></ul>
-<h2>Result</h2><p>Both ECUs brought up and tested on target hardware.</p>
-<footer>Side project · source code is not public · <a href="../index.html">Back</a></footer></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-MCU ECU system — Phan Huu Dat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail">
+<div class="wrap">
+<a class="back" href="../index.html">← All projects</a>
+
+<header>
+  <h1>Multi-MCU ECU system</h1>
+  <ul class="tags"><li>STM32F413</li><li>STM32F105</li><li>FreeRTOS</li><li>CAN</li><li>UART</li><li>SPI</li><li>I2C</li></ul>
+</header>
+
+<h2><span class="n">01</span> / Problem</h2>
+<p>A vehicle platform needed a core controller to coordinate sensors, storage and PC communication, plus a separate power controller to monitor the battery and switch power and lighting — both robust to communication errors and faults.</p>
+<figure class="ph"><!-- <img src="../img/ecu-board.jpg" alt="ECU boards"> -->[ Photo: ECU boards on the bench ]</figure>
+
+<h2><span class="n">02</span> / Architecture</h2>
+<ul>
+  <li><b>ECU Core</b> — STM32F413 on CMSIS-RTOS2/FreeRTOS: task scheduling, PC serial link, dual CAN, IMU, EEPROM storage and application health monitoring.</li>
+  <li><b>Power ECU</b> — STM32F105 bare-metal: BQ34Z100-R2 fuel gauge over I2C, power and lighting control commanded over CAN.</li>
+  <li>Layered <b>App / Components / Platform</b> structure; HAL and peripheral callbacks isolated in the Platform layer.</li>
+</ul>
+<figure class="ph"><!-- <img src="../img/ecu-architecture.png" alt="Architecture diagram"> -->[ Diagram: system architecture ]</figure>
+
+<h2><span class="n">03</span> / What I built</h2>
+<ul>
+  <li>UART DMA transport with COBS framing and CRC for reliable PC communication.</li>
+  <li>CAN1/CAN2 messaging and SPI drivers for IMU and EEPROM.</li>
+  <li>External watchdog (TPS3850), degraded-mode startup and centralized fault handling.</li>
+  <li>Fuel-gauge telemetry, configuration and calibration with Data Flash transactions and readback verification.</li>
+  <li>Host-side unit tests built with CMake.</li>
+</ul>
+
+<h2><span class="n">04</span> / Result</h2>
+<p class="result">Both ECUs brought up and tested on target hardware.</p>
+
+<footer><span>Side project · source code is not public</span><span><a href="../index.html">All projects</a> · <a href="../cv.pdf">CV</a></span></footer>
+</div>
+</body>
+</html>
