@@ -1,0 +1,197 @@
+{
+ "tracuuphatnguoi": {
+  "hero": "shot('img/tracuuphatnguoi-hero.png','tracuuphatnguoi','16/10')",
+  "imgs": [
+   "tracuuphatnguoi-hero.png",
+   "tracu-2.jpg",
+   "tracu-3.jpg"
+  ],
+  "row": [
+   [
+    "tracu-2.jpg",
+    "Dark theme"
+   ],
+   [
+    "tracu-3.jpg",
+    "Add a vehicle"
+   ]
+  ],
+  "steps": [
+   [
+    "Load the extension",
+    "Enable Developer mode at chrome://extensions and load the repo folder as an unpacked extension."
+   ],
+   [
+    "Add your vehicles",
+    "Enter each plate and choose the exact vehicle type."
+   ],
+   [
+    "Get the daily check",
+    "One automatic lookup per vehicle per day, with manual retry whenever you want."
+   ]
+  ]
+ },
+ "sidetranslate": {
+  "hero": "shot('img/sidetranslate-hero.jpg','sidetranslate','16/10')",
+  "imgs": [
+   "sidetranslate-hero.jpg",
+   "side-2.jpg",
+   "side-3.jpg",
+   "side-4.jpg"
+  ],
+  "rel": 1,
+  "row": [
+   [
+    "side-2.jpg",
+    "YouTube bilingual subtitles"
+   ],
+   [
+    "side-3.jpg",
+    "Sidebar translation"
+   ],
+   [
+    "side-4.jpg",
+    "Bilingual page translation"
+   ]
+  ],
+  "steps": [
+   [
+    "Install",
+    "Download the release zip and load it unpacked in Chrome or Edge."
+   ],
+   [
+    "Select or press a shortcut",
+    "Highlight text, or use Alt+S for the sidebar, Alt+P for the page, Alt+T for input."
+   ],
+   [
+    "Read it translated",
+    "Pick Google Translate, the browser Translator API or Gemini."
+   ]
+  ]
+ },
+ "openhaystack-esp32": {
+  "hero": "shot('img/openhaystack-hero.png','OpenHaystack (upstream app)','1402/808')",
+  "imgs": [
+   "openhaystack-hero.png"
+  ],
+  "steps": [
+   [
+    "Flash the tag",
+    "Deploy the ESP32 firmware to an ESP32-WROOM or WROVER with the Python 3 script."
+   ],
+   [
+    "Attach it",
+    "The tag broadcasts over Bluetooth LE; nearby Apple devices relay its location."
+   ],
+   [
+    "Find it",
+    "The macOS OpenHaystack app shows the last reported location."
+   ]
+  ]
+ },
+ "cyd-tools": {
+  "steps": [
+   [
+    "Fill the SD card",
+    "Put the tool .bin files in /sd/fw on the card."
+   ],
+   [
+    "Pick a tool",
+    "The launcher flashes it to ota_0, or runs it directly if the SHA256 already matches."
+   ],
+   [
+    "Use it, then go back",
+    "Every tool has a Launcher button to return."
+   ]
+  ]
+ },
+ "termux-app": {
+  "hero": "stage('img/termux-terminal.jpg','phone','9/16.5')",
+  "imgs": [
+   "termux-terminal.jpg"
+  ],
+  "steps": [
+   [
+    "Build the APK",
+    "Run the Docker build described in docs/docker-build.md."
+   ],
+   [
+    "Install on Android",
+    "Android 7 or newer is supported."
+   ],
+   [
+    "Turn on Vietnamese input",
+    "Settings, Termux, Terminal I/O. It is off by default."
+   ]
+  ]
+ },
+ "super_files": {
+  "rel": 1,
+  "steps": [
+   [
+    "Copy three files",
+    "One helper script and two .nemo_action files into your Nemo actions directory."
+   ],
+   [
+    "Open an SFTP folder",
+    "Browse the remote folder in Nemo as usual."
+   ],
+   [
+    "Right-click",
+    "Choose Open SSH Terminal Here to land in that remote directory."
+   ]
+  ]
+ },
+ "ecu-config-platform": {
+  "steps": [
+   [
+    "Start the stack",
+    "cp .env.example .env, then docker compose up -d --build."
+   ],
+   [
+    "Define messages",
+    "Create TxCommands and RxCommands in the app instead of hardcoded byte arrays."
+   ],
+   [
+    "Connect and watch",
+    "Open a serial port and follow ECU telemetry on the dashboard."
+   ]
+  ],
+  "hero": "shot('img/ecu-hero.jpg','localhost:5173','1000/860')",
+  "imgs": [
+   "ecu-hero.jpg",
+   "ecu-tx.jpg",
+   "ecu-rx.jpg"
+  ],
+  "row": [
+   [
+    "ecu-tx.jpg",
+    "TX commands"
+   ],
+   [
+    "ecu-rx.jpg",
+    "RX commands, dark theme"
+   ]
+  ]
+ },
+ "super_terminal": {
+  "hero": "shot('img/superterm-landscape.jpg','super_terminal','1100/462')",
+  "imgs": [
+   "superterm-landscape.jpg"
+  ],
+  "steps": [
+   [
+    "Build the app",
+    "Build instructions are in docs/building.md."
+   ],
+   [
+    "Connect a display",
+    "Use a USB-C DisplayPort Alt Mode display, or Developer options, Simulate secondary displays."
+   ],
+   [
+    "Tap cast",
+    "Send the session from the drawer or context menu; the phone stays the input device."
+   ]
+  ]
+ }
+}
