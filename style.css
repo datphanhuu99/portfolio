@@ -91,15 +91,3 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);display
   .card{padding:20px}
 }
 
-/* open-source project pages */
-.oss .tagline{font-size:18px;color:var(--mute);margin:14px 0 0;max-width:560px}
-.oss header nav{margin-top:24px}
-.oss .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.oss .grid li{padding:18px 20px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.oss .grid li::before{display:none}
-.oss .grid h3{margin:0;font-size:15px;font-weight:600}
-.oss .grid p{margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.6}
-.oss pre{margin:0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6}
-.oss figure img{max-height:520px;object-fit:contain;background:var(--surface)}
-@media (max-width:560px){.oss .grid{grid-template-columns:1fr}}
-.oss .tags li{padding:2px 8px;margin:0}.oss .tags li::before{display:none}
