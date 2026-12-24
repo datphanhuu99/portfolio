@@ -156,11 +156,7 @@ T=r'''<!doctype html>
 </div>
 <div class="visual">%VIS%</div>
 </div>
-<section class="block" id="features"><div class="wrap">
-<div class="sh"><span class="k">Features</span><h2>What it does</h2></div>
-<ul class="grid c%COLS%">%FEATS%</ul>
-</div></section>
-%HL%%HOW%%SHOTS%<section class="block" id="install"><div class="wrap">
+%BODY%<section class="block" id="install"><div class="wrap">
 <div class="sh"><span class="k">Quick start</span><h2>%ITIT%</h2><p>%IDESC%</p></div>
 <div class="term"><div class="tb"><i></i><i></i><i></i><span style="margin-left:auto"></span><button class="copy" type="button" data-copy="#">Copy</button></div><pre>%CODE%</pre></div>
 %NOTE%
@@ -188,9 +184,14 @@ for p in P:
     shots=''
     if x.get('row'):
         shots='<section class="block" id="screens"><div class="wrap"><div class="sh"><span class="k">Screenshots</span><h2>See it in action</h2></div><div class="row'+(' one' if len(x['row'])==2 and x.get('one') else '')+'">'+''.join(f'<figure><img src="img/{f}" alt="{E(c)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for f,c in x['row'])+'</div></div></section>'
+    fcls=x.get('fcls','');ftxt=r['FEATS']
+    feat=f'<section class="block" id="features"><div class="wrap">\n<div class="sh"><span class="k">Features</span><h2>What it does</h2></div>\n<ul class="grid c{"2" if n%3 else "3"}{fcls}">{ftxt}</ul>\n</div></section>\n'
+    if x.get('how_cls'):how=how.replace('class="steps"','class="steps '+x['how_cls']+'"')
     r.update(HOW=how,SHOTS=shots,COLS='2' if n%3 else '3',REL=f'<a class="btn ghost" href="{gh}/releases">Releases</a>' if x.get('rel') else '')
     if x.get('hero'):r['VIS']=eval(x['hero'])
     r['HL']=hlsec(x['hl'],PI%2==1,eval(x['hlvis'])) if x.get('hl') else ''
+    parts={'FEAT':feat,'HL':r['HL'],'HOW':how,'SHOTS':shots}
+    r['BODY']=''.join(parts[k] for k in x.get('order','FEAT,HL,HOW,SHOTS').split(','))
     PI+=1
     for f in x.get('imgs',[]):
         os.makedirs(d0:=os.path.join(out,p['repo'],'img'),exist_ok=True);shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'img',f),d0)

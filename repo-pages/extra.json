@@ -30,10 +30,13 @@
     "Data stays on your machine"
    ]
   },
-  "hlvis": "shot('img/tracu-3.jpg','Add a vehicle','8/5')"
+  "hlvis": "shot('img/tracu-3.jpg','Dark theme, add a vehicle','8/5')",
+  "order": "HL,HOW,FEAT",
+  "how_cls": "tl",
+  "fcls": " ls"
  },
  "sidetranslate": {
-  "hero": "shot('img/sidetranslate-hero.jpg','sidetranslate','16/10')",
+  "hero": "shot('img/sidetranslate-hero.jpg','sidetranslate','925/420')",
   "imgs": [
    "sidetranslate-hero.jpg",
    "side-2.jpg",
@@ -44,7 +47,7 @@
   "row": [
    [
     "side-3.jpg",
-    "Sidebar translation"
+    "Sidebar: translation, history, saved words"
    ],
    [
     "side-4.jpg",
@@ -66,16 +69,18 @@
    ]
   ],
   "hl": {
-   "k": "On YouTube",
-   "t": "Subtitles in two languages at once",
-   "p": "Captions are grouped into paragraphs with the current line highlighted, so you can follow along in both languages.",
+   "k": "Selection popup",
+   "t": "Select text, read it in place",
+   "p": "Highlight text on any page and the translation appears right next to it, with copy, speak and save a click away.",
    "pts": [
     "Google Translate, the browser Translator API or Gemini",
     "Alt+P translates the whole page side by side",
     "Alt+T translates the box you are typing in"
    ]
   },
-  "hlvis": "shot('img/side-2.jpg','youtube.com','8/5')"
+  "hlvis": "shot('img/side-2.jpg','Selection popup','8/5')",
+  "order": "SHOTS,HL,FEAT,HOW",
+  "how_cls": "strip"
  },
  "openhaystack-esp32": {
   "hero": "shot('img/openhaystack-hero.png','OpenHaystack (upstream app)','1402/808')",
