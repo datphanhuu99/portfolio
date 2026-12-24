@@ -14,7 +14,7 @@ Mở `http://localhost:8000` bằng Playwright/Chromium headless, chụp `index.
 
 ## Bản đồ
 - `index.html`: trang chủ. `style.css`: CSS dùng chung.
-- `projects/ecu.html`, `foc.html`, `tools.html`: trang dự án.
+- `projects/ecu.html`, `foc.html`, `tools.html`: trang dự án. `projects/<repo>/index.html`: trang giới thiệu repo open-source (9 trang, sinh tay; thêm `.oss` trong style.css).
 - `cv.pdf`: CV tải về. `img/`: ảnh (xem `img/README.txt`).
 
 ## Bỏ qua khi đọc
