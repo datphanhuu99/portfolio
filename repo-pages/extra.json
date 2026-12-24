@@ -138,37 +138,43 @@
     "sysmon gets Linux stats over USB from scripts/sysmon-host.py"
    ]
   },
-  "hlvis": "'<div class=\"stage tight\">'+flow([('Put tool .bin files in /sd/fw','one file per tool'),('Pick a tool on the launcher','comm, nav or sysmon'),('Flash to ota_0','skipped when the SHA256 matches'),('Use it, tap Launcher','back to the picker')])+'</div>'"
+  "hlvis": "term('launcher','<span class=\"d\"># SD card</span>\\n/sd/fw/comm.bin\\n/sd/fw/nav.bin\\n/sd/fw/sysmon.bin\\n\\n<span class=\"d\"># pick: comm</span>\\n<span class=\"g\">sha256 matches ota_0</span>\\n<span class=\"g\">skip flash, run</span>\\n')",
+  "wrapc": 1,
+  "order": "HOW,FEAT,HL",
+  "how_cls": "strip"
  },
  "termux-app": {
-  "hero": "stage('img/termux-phone.jpg','phone','700/824')",
   "imgs": [
-   "termux-phone.jpg"
+   "dterm-icon.png"
   ],
+  "wrapc": 1,
   "steps": [
    [
     "Build the APK",
-    "Run the Docker build described in docs/docker-build.md."
+    "Run ./gradlew assembleDebug, or the Docker build in docs/docker-build.md."
    ],
    [
-    "Install on Android",
-    "Android 7 or newer is supported."
+    "Install next to Termux",
+    "Package com.dterm.app does not share data with Termux, so both can live on one device."
    ],
    [
-    "Turn on Vietnamese input",
-    "Settings, Termux, Terminal I/O. It is off by default."
+    "Add a host and connect",
+    "Save an SSH host, set up its key, then open its amux sessions or files."
    ]
   ],
   "hl": {
-   "k": "Settings",
-   "t": "Vietnamese input, opt-in",
-   "p": "An experimental mode for Gboard, off by default, so accents compose correctly in the terminal. Everything else stays as in upstream Termux.",
+   "k": "Files",
+   "t": "One file browser for phone and hosts",
+   "p": "Browse local storage, the DTerm home and remote hosts side by side, copy between them, and install an APK you built on a host without leaving the screen.",
    "pts": [
-    "Android 7 or newer is supported",
-    "The APK is built in Docker (docs/docker-build.md)"
+    "Transfers over SCP and SFTP",
+    "Share files from other apps straight to a host",
+    "Install APKs from the browser"
    ]
   },
-  "hlvis": "'<div class=\"stage tight\">'+toggles()+'</div>'"
+  "hlvis": "'<div class=\"stage tight\">'+dterm_files()+'</div>'",
+  "order": "HL,HOW,FEAT",
+  "how_cls": "tl"
  },
  "super_files": {
   "rel": 1,
@@ -197,7 +203,10 @@
     "Needs ssh, Python 3 with PyGObject and a GIO-supported terminal"
    ]
   },
-  "hlvis": "term('user@host: ~/projects','<span class=\"d\"># Open SSH Terminal Here</span>\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ pwd\\n/home/user/projects\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ ls\\napp  docs  scripts  tests  README.md\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ ')"
+  "hlvis": "term('user@host: ~/projects','<span class=\"d\"># Open SSH Terminal Here</span>\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ pwd\\n/home/user/projects\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ ls\\napp  docs  scripts  tests  README.md\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ ')",
+  "wrapc": 1,
+  "order": "FEAT,HL,HOW",
+  "fcls": " ls"
  },
  "ecu-config-platform": {
   "steps": [
@@ -245,7 +254,7 @@
   "one": 1
  },
  "super_terminal": {
-  "hero": "dev('img/superterm-landscape.jpg','686/446')",
+  "hero": "'<div class=\"stage\">'+castmock()+'</div>'",
   "imgs": [
    "superterm-landscape.jpg"
   ],
@@ -264,15 +273,17 @@
    ]
   ],
   "hl": {
-   "k": "Cast",
-   "t": "Phone as the keyboard, monitor as the screen",
-   "p": "Cast from the drawer or context menu. The external display sets the columns and rows; the phone auto-fits the whole grid and stays the input device.",
+   "k": "On the phone",
+   "t": "A full Termux terminal, with the extra keys",
+   "p": "Without a display attached it is the Termux terminal you know, with the extra keys row on the phone. Cast to a monitor when you want more room; the phone stays the keyboard.",
    "pts": [
-    "Text-size and stop controls in a top bar on the phone",
-    "USB-C, HDMI or a simulated secondary display",
-    "Wired output needs USB-C DisplayPort Alt Mode"
+    "Text-size and stop controls in a top bar while casting",
+    "USB-C, HDMI or a simulated secondary display"
    ]
   },
-  "hlvis": "'<div class=\"stage tight\">'+castmock()+'</div>'"
+  "hlvis": "dev('img/superterm-landscape.jpg','686/446')",
+  "wrapc": 1,
+  "order": "HL,HOW,FEAT",
+  "how_cls": "tl"
  }
 }

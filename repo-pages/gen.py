@@ -17,7 +17,7 @@ def S(n,s=14):return ic(n,s)
 def cyd_mock():
     t=lambda i,n,a,b:f'<div class="ct"><span class="ci">{ic(i,20)}</span><b>{n}</b><small>{a}</small><small>{b}</small></div>'
     return ('<div class="cyd"><div class="pcb"><div class="lcd"><div class="lh"><b>launcher</b><span>SD card ok</span></div>'
-      '<div class="cg">'+t('bus','comm','UART','CAN · I2C')+t('nav','nav','BLE','heading map')+t('gauge','sysmon','CPU · RAM','GPU · disk')+'</div>'
+      '<div class="cg">'+t('bus','comm','UART','CAN · I2C')+t('nav','nav','BLE','map view')+t('gauge','sysmon','CPU · RAM','GPU · disk')+'</div>'
       '<div class="lf"><span>/sd/fw</span><span>3 tools</span></div></div>'
       '<div class="side"><span class="usbc"></span><span class="sdslot"></span><span class="rb b1">BOOT</span><span class="rb b2">RST</span><span class="led"></span></div>'
       '<span class="chip">ESP32</span></div></div>')
@@ -44,6 +44,18 @@ def toggles():
 def castmock():
     return ('<div class="cast"><div class="phone"><div class="pb"><span>A+</span><span>A-</span><span class="st">stop</span></div><span class="g">~ $</span> htop<br><span class="d">input stays on the phone</span></div>'
       '<div class="mon"><div class="mb"><span class="g">~ $</span> htop</div><div class="bars"><i style="--w:72%"></i><i style="--w:41%"></i><i style="--w:88%"></i><i style="--w:23%"></i></div><span class="d">native-resolution grid on the external display</span><br><span class="g">~ $</span> <span class="cur"></span></div></div>')
+def dterm_home():
+    host=lambda n,u,on:f'<li><span class="dot{" on" if on else ""}"></span><div><b>{n}</b><small>{u}</small></div><span class="go">{ic("term",18)}</span></li>'
+    key=lambda t:f'<span>{t}</span>'
+    return ('<div class="dt"><div class="dh"><img src="img/dterm-icon.png" alt="" width="30" height="30"><b>DTerm</b><span class="pill">3 hosts</span></div>'
+      '<div class="dsec">Hosts</div><ul class="dl">'+host('build-box','dev@192.168.1.20',1)+host('pi-lab','pi@10.0.0.8',1)+host('laptop','dat@laptop.local',0)+'</ul>'
+      '<div class="dsec">amux sessions on build-box</div><div class="dch"><span><b>main</b> 3 windows</span><span><b>deploy</b> 1 window</span></div>'
+      '<div class="dkeys">'+key('ESC')+key('TAB')+key('CTRL')+key('&#8593;')+key('&#8595;')+'</div></div>')
+def dterm_files():
+    row=lambda i,n,m,c='':f'<li class="{c}">{ic(i,20)}<b>{n}</b><small>{m}</small></li>'
+    return ('<div class="dt df"><div class="dtabs"><span>Local</span><span>DTerm home</span><span class="on">build-box</span></div>'
+      '<div class="dpath">build-box:/home/dev/app/build</div><ul class="dl fl">'+row('folder','outputs','folder')+row('folder','logs','folder')+row('download','app-debug.apk','24 MB','sel')+row('code','build.sh','2 KB')+'</ul>'
+      '<div class="dact"><span class="b1">Download</span><span class="b2">Install APK</span></div></div>')
 def hlsec(h,flip,vis):
     bl=''.join(f'<li>{ic("spark",16)}<span>{E(b)}</span></li>' for b in h['pts'])
     return (f'<section class="block hl{" flip" if flip else ""}" id="highlight"><div class="wrap"><div class="hv">{vis}</div><div class="ht"><span class="k">{E(h["k"])}</span><h2>{E(h["t"])}</h2><p>{E(h["p"])}</p><ul>{bl}</ul></div></div></section>')
@@ -83,17 +95,17 @@ P.append(dict(repo='cyd-tools',name='cyd-tools',letter='C',acc=('#d9380f','#fb8a
  itit='Get started',idesc='An ESP-IDF project with a launcher and three tools.',
  code='git clone https://github.com/datphanhuu99/cyd-tools\n<span class="c"># ESP-IDF project: see README.md for build steps per tool</span>\n<span class="c"># launcher/, tools/comm, tools/nav, tools/sysmon</span>',
  hero_cmd='git clone https://github.com/datphanhuu99/cyd-tools',note=''))
-P.append(dict(repo='termux-app',name='termux-app',letter='T',acc=('#0f766e','#2dd4bf'),tag='Fork of Termux',
- h1='Termux, taught to type <em>Vietnamese</em>',
- lede='Fork of Termux, the Android terminal and Linux environment, with experimental Vietnamese input for Gboard.',
- chips=['Android','Java','Termux','Fork'],links=[],
- vis_old=term('termux ~','<span class="g">~ $</span> pkg install openssh\n<span class="d">Reading package lists... Done</span>\n<span class="g">~ $</span> echo "Xin chào, Việt Nam"\nXin chào, Việt Nam\n<span class="g">~ $</span> '),
- feats=[('term','Termux base','Android terminal emulator and Linux environment, as in upstream.'),('type','Vietnamese / Gboard input','Opt-in experimental mode, off by default: lets Gboard compose accents correctly. Enable it in Settings, Termux, Terminal I/O.')],
- itit='Build',idesc='Build the APK in Docker.',
- code='git clone https://github.com/datphanhuu99/termux-app\n<span class="c"># build the APK with Docker (see docs/docker-build.md)</span>\ndocker compose run --rm builder release',
- hero_cmd='git clone https://github.com/datphanhuu99/termux-app',note='Fork: all credit for Termux goes to the upstream project at <a href="https://termux.dev">termux.dev</a>.',two=True))
+P.append(dict(repo='termux-app',name='DTerm',letter='D',acc=('#2563eb','#7ea8ff'),tag='Fork of Termux',
+ h1='Your remote machines, in your <em>pocket</em>',
+ lede='DTerm is an Android terminal for working with remote machines from a phone or tablet. A fork of Termux with its own package, so it installs next to the official app.',
+ chips=['Android','Java','SSH','Fork'],links=[],
+ vis='<div class="stage tight">'+dterm_home()+'</div>',
+ feats=[('key','SSH hosts','A saved host list, one-tap connect, key management and adaptive keepalive.'),('layers','amux sessions','List, attach and switch remote multiplexer sessions and windows from the Home screen.'),('folder','File browser across hosts','Browse local storage, the DTerm home and remote hosts over SCP/SFTP; copy, upload and download between them.'),('download','APK install','Install APKs downloaded or built on a remote host straight from the file browser.'),('display','External display','Desktop mode when you cast to an external display, plus Remote Android with adb and scrcpy.'),('kbd','Daily comforts','Extra keys bar, command suggestions, clipboard history, app lock, Vietnamese and English UI.')],
+ itit='Build from source',idesc='No store listing or APK download yet. Build it in Docker or with Gradle.',
+ code='git clone -b feature/terminal-ux https://github.com/datphanhuu99/termux-app\n<span class="c"># Gradle build, APK lands in app/build/outputs/apk/debug/dterm_*.apk</span>\n./gradlew assembleDebug\n\n<span class="c"># or in Docker: see docs/docker-build.md</span>',
+ hero_cmd='git clone -b feature/terminal-ux https://github.com/datphanhuu99/termux-app',note='DTerm lives on the feature/terminal-ux branch for now; main still tracks upstream Termux. It uses package com.dterm.app, so it does not share data with Termux. Termux plugin apps such as Termux:API are not compatible. Based on <a href="https://github.com/termux/termux-app">Termux</a> and released under the GPLv3; not affiliated with the Termux project.'))
 P.append(dict(repo='super_files',name='super_files',letter='F',acc=('#b45309','#fbbf24'),tag='Fork of Linux Mint Nemo',
- h1='An SSH terminal, one <em>right-click</em> away',
+ h1='An SSH terminal, one <em>right&#8209;click</em> away',
  lede='Fork of Linux Mint Nemo with an Open SSH Terminal Here action for remote SFTP folders.',
  chips=['Nemo','Linux','GTK','Fork'],links=[],
  vis_old=term('user@host: ~/projects','<span class="d"># right-click an SFTP folder, "Open SSH Terminal Here"</span>\n<span class="g">user@host</span>:<span class="b">~/projects</span>$ pwd\n/home/user/projects\n<span class="g">user@host</span>:<span class="b">~/projects</span>$ ls\napp  docs  README.md\n<span class="g">user@host</span>:<span class="b">~/projects</span>$ '),
@@ -158,7 +170,7 @@ T=r'''<!doctype html>
 </div>
 %BODY%<section class="block" id="install"><div class="wrap">
 <div class="sh"><span class="k">Quick start</span><h2>%ITIT%</h2><p>%IDESC%</p></div>
-<div class="term"><div class="tb"><i></i><i></i><i></i><span style="margin-left:auto"></span><button class="copy" type="button" data-copy="#">Copy</button></div><pre>%CODE%</pre></div>
+<div class="term%WC%"><div class="tb"><i></i><i></i><i></i><span style="margin-left:auto"></span><button class="copy" type="button" data-copy="#">Copy</button></div><pre>%CODE%</pre></div>
 %NOTE%
 </div></section>
 <section class="final"><div class="wrap"><b class="logo">%L%</b><h2>Get %NAME%</h2><p>Open source on GitHub. Issues and ideas are welcome.</p><div class="cta"><a class="btn" href="%GH%">%GHI% View on GitHub</a><a class="btn ghost" href="#install">%ITIT%</a>%REL%</div></div></section>
@@ -177,7 +189,7 @@ for p in P:
     r={'NAME':E(p['name']),'DESC':E(p['lede']),'AL':p['acc'][0],'AD':p['acc'][1],'L':p['letter'],'GH':gh,'GHI':GH,'TAG':p['tag'],'H1':p['h1'],'LEDE':E(p['lede']),'SEC':sec,
      'HC':E(p['hero_cmd']),'CHIPS':''.join(f'<li>{E(c)}</li>' for c in p['chips']),'VIS':p.get('vis',p.get('vis_old','')),'TWO':' two' if p.get('two') else '',
      'FEATS':''.join(f'<li class="card"><div class="ic">{ic(i)}</div><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i,t,d in p['feats']),
-     'ITIT':p['itit'],'IDESC':p['idesc'],'CODE':p['code'],'NOTE':f'<p class="note">{p["note"]}</p>' if p['note'] else '','REPO':p['repo']}
+     'ITIT':p['itit'],'IDESC':p['idesc'],'CODE':p['code'],'NOTE':f'<p class="note">{p["note"]}</p>' if p['note'] else '','REPO':p['repo'],'WC':''}
     x=X[p['repo']];n=len(p['feats'])
     steps=''.join(f'<li><span class="n">{i+1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i,(t,d) in enumerate(x['steps']))
     how=f'<section class="block" id="how"><div class="wrap"><div class="sh"><span class="k">How it works</span><h2>Three steps</h2></div><ol class="steps">{steps}</ol></div></section>'
@@ -188,6 +200,7 @@ for p in P:
     feat=f'<section class="block" id="features"><div class="wrap">\n<div class="sh"><span class="k">Features</span><h2>What it does</h2></div>\n<ul class="grid c{"2" if n%3 else "3"}{fcls}">{ftxt}</ul>\n</div></section>\n'
     if x.get('how_cls'):how=how.replace('class="steps"','class="steps '+x['how_cls']+'"')
     r.update(HOW=how,SHOTS=shots,COLS='2' if n%3 else '3',REL=f'<a class="btn ghost" href="{gh}/releases">Releases</a>' if x.get('rel') else '')
+    if x.get('wrapc'):r['WC']=' wrapc'
     if x.get('hero'):r['VIS']=eval(x['hero'])
     r['HL']=hlsec(x['hl'],PI%2==1,eval(x['hlvis'])) if x.get('hl') else ''
     parts={'FEAT':feat,'HL':r['HL'],'HOW':how,'SHOTS':shots}
