@@ -12,6 +12,42 @@ GH='<svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hid
 def term(title,lines):return f'<div class="term m-term"><div class="tb"><i></i><i></i><i></i><span>{title}</span></div><pre>{lines}<span class="cur"></span></pre></div>'
 def shot(src,url,ar):return f'<div class="frame"><div class="tb"><i></i><i></i><i></i><span>{url}</span></div><img src="{src}" alt="Screenshot" width="1280" height="800" style="--ar:{ar}"></div>'
 def phone(body,cls=''):return f'<div class="phone">{body}</div>'
+
+def S(n,s=14):return ic(n,s)
+def cyd_mock():
+    t=lambda i,n,a,b:f'<div class="ct"><span class="ci">{ic(i,20)}</span><b>{n}</b><small>{a}</small><small>{b}</small></div>'
+    return ('<div class="cyd"><div class="pcb"><div class="lcd"><div class="lh"><b>launcher</b><span>SD card ok</span></div>'
+      '<div class="cg">'+t('bus','comm','UART','CAN · I2C')+t('nav','nav','BLE','heading map')+t('gauge','sysmon','CPU · RAM','GPU · disk')+'</div>'
+      '<div class="lf"><span>/sd/fw</span><span>3 tools</span></div></div>'
+      '<div class="side"><span class="usbc"></span><span class="sdslot"></span><span class="rb b1">BOOT</span><span class="rb b2">RST</span><span class="led"></span></div>'
+      '<span class="chip">ESP32</span></div></div>')
+def nemo_mock():
+    fo=lambda n,sel='':f'<div class="nf{sel}"><svg viewBox="0 0 48 40" width="100%"><path d="M3 8a3 3 0 0 1 3-3h13l4 5h19a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#7ea160"/><path d="M3 15h42v19a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#9cc07a"/></svg><span>{n}</span></div>'
+    fi=lambda n,e:f'<div class="nf"><svg viewBox="0 0 48 40" width="100%"><path d="M12 3h17l8 8v26H12z" fill="#fff" stroke="#b5b8bd" stroke-width="1.5"/><path d="M29 3v8h8" fill="#e4e6e9" stroke="#b5b8bd" stroke-width="1.5"/><text x="24.5" y="30" text-anchor="middle" font-size="8" font-weight="700" fill="#6b6f76" font-family="Inter,sans-serif">{e}</text></svg><span>{n}</span></div>'
+    side=lambda n,c='':f'<li class="{c}">{n}</li>'
+    menu=[('Open',''),('Open in New Tab',''),('Open in New Window',''),('SSH','Open SSH Terminal Here'),('Open in Terminal',''),('-',''),('Cut',''),('Copy',''),('Rename...',''),('-',''),('Move to Trash','')]
+    mi=''.join('<hr>' if a=='-' else (f'<li class="on">{ic("term",13)}Open SSH Terminal Here</li>' if a=='SSH' else f'<li>{a}</li>') for a,b in menu)
+    return ('<div class="nemo"><div class="nt"><span class="nb">&#8592;</span><span class="nb">&#8594;</span><div class="path"><b>user@host</b><i>&#9656;</i><b>projects</b></div><span class="ns">'+ic('zoom',13)+'</span></div>'
+      '<div class="nbody"><ul class="nside"><li class="h">Places</li>'+side('Home')+side('Desktop')+side('Documents')+side('Downloads')+'<li class="h">Network</li>'+side('host','sel')+'</ul>'
+      '<div class="ncont">'+fo('app',' sel')+fo('docs')+fo('scripts')+fo('tests')+fi('README.md','MD')+fi('deploy.sh','SH')+fi('Makefile','MK')+fi('.env.example','ENV')
+      +'<ul class="nmenu">'+mi+'</ul></div></div><div class="nst"><span>&ldquo;app&rdquo; selected (folder)</span><span>sftp://user@host</span></div></div>')
+def flow(items):
+    return '<ol class="flow">'+''.join(f'<li><span class="fn">{i+1}</span><div><b>{a}</b><small>{b}</small></div></li>' for i,(a,b) in enumerate(items))+'</ol>'
+def tagflow():
+    node=lambda i,a,b:f'<div class="nd"><span class="ni">{ic(i,26)}</span><b>{a}</b><small>{b}</small></div>'
+    arr='<span class="ar"><svg width="24" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h30M26 2l5 5-5 5"/></svg></span>'
+    return '<div class="tflow">'+node('chip','ESP32 tag','broadcasts over Bluetooth LE')+arr+node('phone','Nearby Apple devices','relay the location')+arr+node('display','OpenHaystack app','shows last reported location')+'</div>'
+def toggles():
+    return ('<div class="setm"><div class="crumb">Settings <i>&#9656;</i> Termux <i>&#9656;</i> Terminal I/O</div>'
+      '<div class="pref"><div><b>Vietnamese / Gboard input</b><small>Experimental. Lets Gboard compose accents correctly.</small></div><span class="tg"></span></div>'
+      '<div class="pref off"><div><b>Default state</b><small>Off, so upstream behaviour is unchanged.</small></div><span class="tg o"></span></div></div>')
+def castmock():
+    return ('<div class="cast"><div class="phone"><div class="pb"><span>A+</span><span>A-</span><span class="st">stop</span></div><span class="g">~ $</span> htop<br><span class="d">input stays on the phone</span></div>'
+      '<div class="mon"><div class="mb"><span class="g">~ $</span> htop</div><div class="bars"><i style="--w:72%"></i><i style="--w:41%"></i><i style="--w:88%"></i><i style="--w:23%"></i></div><span class="d">native-resolution grid on the external display</span><br><span class="g">~ $</span> <span class="cur"></span></div></div>')
+def hlsec(h,flip,vis):
+    bl=''.join(f'<li>{ic("spark",16)}<span>{E(b)}</span></li>' for b in h['pts'])
+    return (f'<section class="block hl{" flip" if flip else ""}" id="highlight"><div class="wrap"><div class="hv">{vis}</div><div class="ht"><span class="k">{E(h["k"])}</span><h2>{E(h["t"])}</h2><p>{E(h["p"])}</p><ul>{bl}</ul></div></div></section>')
+def dev(src,ar):return f'<div class="dev"><img src="{src}" alt="Screenshot" style="--ar:{ar}"></div>'
 P=[]
 P.append(dict(repo='tracuuphatnguoi',name='Traffic fine reminder',letter='T',acc=('#15803d','#4ade80'),tag='Chrome extension',
  h1='Never forget to check your <em>traffic fines</em>',
@@ -42,7 +78,7 @@ P.append(dict(repo='cyd-tools',name='cyd-tools',letter='C',acc=('#d9380f','#fb8a
  h1='One tiny board, a whole <em>toolbox</em>',
  lede='Launcher and debug tools (UART, CAN, I2C, slcan) for the CYD ESP32-2432S028R board.',
  chips=['ESP32','ESP-IDF','LVGL','CAN'],links=[],
- vis='<div class="stage"><div class="board"><div class="scr">'+tile('bus','comm','UART / CAN / I2C')+tile('nav','nav','BLE map')+tile('gauge','sysmon','CPU, RAM, GPU')+tile('sd','launcher','SD card')+'</div></div></div>',
+ vis='<div class="stage tight">'+cyd_mock()+'</div>',
  feats=[('sd','SD-card launcher','A factory app that picks a tool from the SD card and flashes it to ota_0, skipping reflash when the SHA256 matches.'),('bus','comm tool','UART, CAN (TWAI) and I2C scan, usable as a PC bridge / slcan.'),('nav','nav tool','BLE navigation screen with a heading-up map from the phone.'),('gauge','sysmon tool','Linux system stats (CPU, temperature, RAM, GPU, network, disk) over USB, fed by scripts/sysmon-host.py.'),('layers','Layered components','cyd_bsp, cyd_sys, cyd_ui (LVGL 8.3), cyd_fwstore and cyd_link with one-way dependencies.'),('code','Write your own tool','Copy tools/comm and call cyd_init() to get NVS, SD, config, log, display and touch.')],
  itit='Get started',idesc='An ESP-IDF project with a launcher and three tools.',
  code='git clone https://github.com/datphanhuu99/cyd-tools\n<span class="c"># ESP-IDF project: see README.md for build steps per tool</span>\n<span class="c"># launcher/, tools/comm, tools/nav, tools/sysmon</span>',
@@ -124,20 +160,21 @@ T=r'''<!doctype html>
 <div class="sh"><span class="k">Features</span><h2>What it does</h2></div>
 <ul class="grid c%COLS%">%FEATS%</ul>
 </div></section>
-%HOW%%SHOTS%<section class="block" id="install"><div class="wrap">
-<div class="sh"><span class="k">%ITIT%</span><h2>%ITIT%</h2><p>%IDESC%</p></div>
+%HL%%HOW%%SHOTS%<section class="block" id="install"><div class="wrap">
+<div class="sh"><span class="k">Quick start</span><h2>%ITIT%</h2><p>%IDESC%</p></div>
 <div class="term"><div class="tb"><i></i><i></i><i></i><span style="margin-left:auto"></span><button class="copy" type="button" data-copy="#">Copy</button></div><pre>%CODE%</pre></div>
 %NOTE%
 </div></section>
-<section class="final"><div class="wrap"><b class="logo">%L%</b><h2>Get %NAME%</h2><p>Open source on GitHub. Issues and ideas are welcome.</p><div class="bar c"><code>%HC%</code><button class="copy" type="button" data-copy="%HC%">Copy</button></div><div class="cta"><a class="btn" href="%GH%">%GHI% View on GitHub</a>%REL%</div></div></section>
+<section class="final"><div class="wrap"><b class="logo">%L%</b><h2>Get %NAME%</h2><p>Open source on GitHub. Issues and ideas are welcome.</p><div class="cta"><a class="btn" href="%GH%">%GHI% View on GitHub</a><a class="btn ghost" href="#install">%ITIT%</a>%REL%</div></div></section>
 </main>
 <footer><div class="wrap"><span>Open source by <a href="https://datphanhuu99.github.io/portfolio/">Phan Huu Dat</a></span><span><a href="https://datphanhuu99.github.io/portfolio/#open-source">More projects</a> · <a href="%GH%">GitHub</a></span></div></footer>
 <script src="site.js"></script>
 </body>
 </html>'''
 X=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'extra.json')))
-def stage(img,cls='',ar='9/19'):return f'<div class="stage"><img class="real {cls}" src="{img}" alt="Screenshot" style="--ar:{ar}"></div>'
+def stage(img,cls="",ar="9/19"):return f'<div class="stage tight"><img class="real {cls}" src="{img}" alt="Screenshot" style="--ar:{ar}"></div>'
 out=sys.argv[1]
+PI=0
 for p in P:
     gh=f'https://github.com/datphanhuu99/{p["repo"]}'
     sec=''.join(f'<a class="btn ghost" href="{gh}/{u}">{n}</a>' for n,u in p['links']) or '<a class="btn ghost" href="#install">%ITIT%</a>'
@@ -150,9 +187,11 @@ for p in P:
     how=f'<section class="block" id="how"><div class="wrap"><div class="sh"><span class="k">How it works</span><h2>Three steps</h2></div><ol class="steps">{steps}</ol></div></section>'
     shots=''
     if x.get('row'):
-        shots='<section class="block" id="screens"><div class="wrap"><div class="sh"><span class="k">Screenshots</span><h2>See it in action</h2></div><div class="row">'+''.join(f'<figure><img src="img/{f}" alt="{E(c)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for f,c in x['row'])+'</div></div></section>'
+        shots='<section class="block" id="screens"><div class="wrap"><div class="sh"><span class="k">Screenshots</span><h2>See it in action</h2></div><div class="row'+(' one' if len(x['row'])==2 and x.get('one') else '')+'">'+''.join(f'<figure><img src="img/{f}" alt="{E(c)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for f,c in x['row'])+'</div></div></section>'
     r.update(HOW=how,SHOTS=shots,COLS='2' if n%3 else '3',REL=f'<a class="btn ghost" href="{gh}/releases">Releases</a>' if x.get('rel') else '')
     if x.get('hero'):r['VIS']=eval(x['hero'])
+    r['HL']=hlsec(x['hl'],PI%2==1,eval(x['hlvis'])) if x.get('hl') else ''
+    PI+=1
     for f in x.get('imgs',[]):
         os.makedirs(d0:=os.path.join(out,p['repo'],'img'),exist_ok=True);shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'img',f),d0)
     h=T

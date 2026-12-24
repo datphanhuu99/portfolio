@@ -3,19 +3,9 @@
   "hero": "shot('img/tracuuphatnguoi-hero.png','tracuuphatnguoi','16/10')",
   "imgs": [
    "tracuuphatnguoi-hero.png",
-   "tracu-2.jpg",
    "tracu-3.jpg"
   ],
-  "row": [
-   [
-    "tracu-2.jpg",
-    "Dark theme"
-   ],
-   [
-    "tracu-3.jpg",
-    "Add a vehicle"
-   ]
-  ],
+  "row": [],
   "steps": [
    [
     "Load the extension",
@@ -29,7 +19,18 @@
     "Get the daily check",
     "One automatic lookup per vehicle per day, with manual retry whenever you want."
    ]
-  ]
+  ],
+  "hl": {
+   "k": "Vehicles",
+   "t": "Every plate, the exact vehicle type",
+   "p": "Add as many vehicles as you like and choose the exact type per plate. Vehicles, results and history are kept across schema upgrades.",
+   "pts": [
+    "One automatic lookup per vehicle per day",
+    "Check now, check all and retry are never rate-limited",
+    "Data stays on your machine"
+   ]
+  },
+  "hlvis": "shot('img/tracu-3.jpg','Add a vehicle','8/5')"
  },
  "sidetranslate": {
   "hero": "shot('img/sidetranslate-hero.jpg','sidetranslate','16/10')",
@@ -41,10 +42,6 @@
   ],
   "rel": 1,
   "row": [
-   [
-    "side-2.jpg",
-    "YouTube bilingual subtitles"
-   ],
    [
     "side-3.jpg",
     "Sidebar translation"
@@ -67,7 +64,18 @@
     "Read it translated",
     "Pick Google Translate, the browser Translator API or Gemini."
    ]
-  ]
+  ],
+  "hl": {
+   "k": "On YouTube",
+   "t": "Subtitles in two languages at once",
+   "p": "Captions are grouped into paragraphs with the current line highlighted, so you can follow along in both languages.",
+   "pts": [
+    "Google Translate, the browser Translator API or Gemini",
+    "Alt+P translates the whole page side by side",
+    "Alt+T translates the box you are typing in"
+   ]
+  },
+  "hlvis": "shot('img/side-2.jpg','youtube.com','8/5')"
  },
  "openhaystack-esp32": {
   "hero": "shot('img/openhaystack-hero.png','OpenHaystack (upstream app)','1402/808')",
@@ -87,7 +95,18 @@
     "Find it",
     "The macOS OpenHaystack app shows the last reported location."
    ]
-  ]
+  ],
+  "hl": {
+   "k": "Find My network",
+   "t": "No cellular modem on the tag",
+   "p": "The tag broadcasts over Bluetooth LE and nearby Apple devices relay its location, which the macOS app then shows.",
+   "pts": [
+    "ESP32-WROOM and ESP32-WROVER firmware",
+    "Deployed with a Python 3 script",
+    "Upstream also ships micro:bit v1 and Linux HCI firmware"
+   ]
+  },
+  "hlvis": "'<div class=\"stage tight\">'+tagflow()+'</div>'"
  },
  "cyd-tools": {
   "steps": [
@@ -103,12 +122,23 @@
     "Use it, then go back",
     "Every tool has a Launcher button to return."
    ]
-  ]
+  ],
+  "hl": {
+   "k": "Launcher",
+   "t": "Pick a tool, skip the reflash",
+   "p": "The factory app reads tool binaries from the SD card and flashes the one you choose to ota_0. If the SHA256 already matches it runs straight away.",
+   "pts": [
+    "Every tool has a Launcher button to return",
+    "Copy tools/comm and call cyd_init() to start your own",
+    "sysmon gets Linux stats over USB from scripts/sysmon-host.py"
+   ]
+  },
+  "hlvis": "'<div class=\"stage tight\">'+flow([('Put tool .bin files in /sd/fw','one file per tool'),('Pick a tool on the launcher','comm, nav or sysmon'),('Flash to ota_0','skipped when the SHA256 matches'),('Use it, tap Launcher','back to the picker')])+'</div>'"
  },
  "termux-app": {
-  "hero": "stage('img/termux-terminal.jpg','phone','9/16.5')",
+  "hero": "stage('img/termux-phone.jpg','phone','700/824')",
   "imgs": [
-   "termux-terminal.jpg"
+   "termux-phone.jpg"
   ],
   "steps": [
    [
@@ -123,7 +153,17 @@
     "Turn on Vietnamese input",
     "Settings, Termux, Terminal I/O. It is off by default."
    ]
-  ]
+  ],
+  "hl": {
+   "k": "Settings",
+   "t": "Vietnamese input, opt-in",
+   "p": "An experimental mode for Gboard, off by default, so accents compose correctly in the terminal. Everything else stays as in upstream Termux.",
+   "pts": [
+    "Android 7 or newer is supported",
+    "The APK is built in Docker (docs/docker-build.md)"
+   ]
+  },
+  "hlvis": "'<div class=\"stage tight\">'+toggles()+'</div>'"
  },
  "super_files": {
   "rel": 1,
@@ -140,7 +180,19 @@
     "Right-click",
     "Choose Open SSH Terminal Here to land in that remote directory."
    ]
-  ]
+  ],
+  "hero": "'<div class=\"stage tight\">'+nemo_mock()+'</div>'",
+  "hl": {
+   "k": "In practice",
+   "t": "Lands in the remote directory",
+   "p": "Right-click an SFTP folder or its background and OpenSSH opens a terminal already in that directory.",
+   "pts": [
+    "Uses OpenSSH keys, agent and prompts",
+    "Does not reuse the GVfs SFTP password",
+    "Needs ssh, Python 3 with PyGObject and a GIO-supported terminal"
+   ]
+  },
+  "hlvis": "term('user@host: ~/projects','<span class=\"d\"># Open SSH Terminal Here</span>\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ pwd\\n/home/user/projects\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ ls\\napp  docs  scripts  tests  README.md\\n<span class=\"g\">user@host</span>:<span class=\"b\">~/projects</span>$ ')"
  },
  "ecu-config-platform": {
   "steps": [
@@ -157,25 +209,38 @@
     "Open a serial port and follow ECU telemetry on the dashboard."
    ]
   ],
-  "hero": "shot('img/ecu-hero.jpg','localhost:5173','1000/860')",
+  "hero": "shot('img/ecu-hero.jpg','localhost:5173','1400/1073')",
   "imgs": [
    "ecu-hero.jpg",
    "ecu-tx.jpg",
-   "ecu-rx.jpg"
+   "ecu-rx.jpg",
+   "ecu-watch.jpg"
   ],
   "row": [
    [
     "ecu-tx.jpg",
-    "TX commands"
+    "TX commands defined in the app"
    ],
    [
     "ecu-rx.jpg",
-    "RX commands, dark theme"
+    "RX commands"
    ]
-  ]
+  ],
+  "hl": {
+   "k": "Payload watch",
+   "t": "Watch decoded values live",
+   "p": "Select RX commands in the Payload watch tab to see each payload decoded as it arrives, including bit fields such as RUNNING, FAULT and OVERTEMP.",
+   "pts": [
+    "TX and RX messages are defined in the app",
+    "Every frame streams to a WebSocket console",
+    "Frames are COBS-encoded with a CRC16"
+   ]
+  },
+  "hlvis": "shot('img/ecu-watch.jpg','Payload watch','1274/807')",
+  "one": 1
  },
  "super_terminal": {
-  "hero": "shot('img/superterm-landscape.jpg','super_terminal','1100/462')",
+  "hero": "dev('img/superterm-landscape.jpg','686/446')",
   "imgs": [
    "superterm-landscape.jpg"
   ],
@@ -192,6 +257,17 @@
     "Tap cast",
     "Send the session from the drawer or context menu; the phone stays the input device."
    ]
-  ]
+  ],
+  "hl": {
+   "k": "Cast",
+   "t": "Phone as the keyboard, monitor as the screen",
+   "p": "Cast from the drawer or context menu. The external display sets the columns and rows; the phone auto-fits the whole grid and stays the input device.",
+   "pts": [
+    "Text-size and stop controls in a top bar on the phone",
+    "USB-C, HDMI or a simulated secondary display",
+    "Wired output needs USB-C DisplayPort Alt Mode"
+   ]
+  },
+  "hlvis": "'<div class=\"stage tight\">'+castmock()+'</div>'"
  }
 }
