@@ -285,5 +285,57 @@
   "wrapc": 1,
   "order": "HL,HOW,FEAT",
   "how_cls": "tl"
+ },
+ "qkit": {
+  "imgs": [
+   "qkit-overview.png",
+   "qkit-fan.png",
+   "qkit-perf.png",
+   "qkit-pomodoro.png",
+   "qkit-break.jpg",
+   "qkit-editor.png"
+  ],
+  "rel": 1,
+  "steps": [
+   [
+    "Install",
+    "Open the .deb in the software installer, or run the install script from source."
+   ],
+   [
+    "Open QKit",
+    "Pick QKit from the applications menu. It starts in the tray and a focus session begins."
+   ],
+   [
+    "Use the tray",
+    "Pause the timer, take a break, grab a screenshot or open the window from the tray menu."
+   ]
+  ],
+  "hl": {
+   "k": "Screenshot editor",
+   "t": "Mark it up, hide what is private, copy",
+   "p": "Choose Take screenshot from the tray, drag on the image to crop, draw, add arrows or boxes, then copy to the clipboard or save as PNG.",
+   "pts": [
+    "Arrows, boxes and freehand pen in one toolbar",
+    "Cover and blur for sensitive details",
+    "Ctrl+C copies, Ctrl+S saves, Esc closes"
+   ]
+  },
+  "hlvis": "shot('img/qkit-editor.png','Screenshot','1050/760')",
+  "row": [
+   [
+    "qkit-break.jpg",
+    "Full-screen break with a circular countdown"
+   ],
+   [
+    "qkit-fan.png",
+    "Fan profiles and curve editor"
+   ],
+   [
+    "qkit-pomodoro.png",
+    "Pomodoro page"
+   ]
+  ],
+  "order": "HL,SHOTS,FEAT,HOW",
+  "how_cls": "strip"
  }
 }

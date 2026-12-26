@@ -1,6 +1,6 @@
 # repo-pages
 
-Generator for the intro pages on the `gh-pages` branch of 8 repos (https://datphanhuu99.github.io/<repo>/).
+Generator for the intro pages on the `gh-pages` branch of 9 repos (https://datphanhuu99.github.io/<repo>/).
 
 - `gen.py`: page data (features, hero, install), HTML template. `extra.json`: how-it-works steps, screenshot rows, hero overrides, Releases flag.
 - `style.css`, `site.js`: shared by all pages. `img/`: screenshots (real app captures; cyd-tools board, super_files Nemo menu, cast, tag flow, settings are HTML/CSS mockups drawn in gen.py).
