@@ -1,47 +1,23 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Multi-MCU ECU system — Phan Huu Dat</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body class="detail">
-<div class="wrap">
-<a class="back" href="../index.html">← All projects</a>
-
-<header>
-  <h1>Multi-MCU ECU system</h1>
-  <ul class="tags"><li>STM32F413</li><li>STM32F105</li><li>FreeRTOS</li><li>CAN</li><li>UART</li><li>SPI</li><li>I2C</li></ul>
-</header>
-
-<h2><span class="n">01</span> / Problem</h2>
-<p>A vehicle platform needed a core controller to coordinate sensors, storage and PC communication, plus a separate power controller to monitor the battery and switch power and lighting — both robust to communication errors and faults.</p>
-<figure class="ph"><!-- <img src="../img/ecu-board.jpg" alt="ECU boards"> -->[ Photo: ECU boards on the bench ]</figure>
-
-<h2><span class="n">02</span> / Architecture</h2>
-<ul>
-  <li><b>ECU Core</b> — STM32F413 on CMSIS-RTOS2/FreeRTOS: task scheduling, PC serial link, dual CAN, IMU, EEPROM storage and application health monitoring.</li>
-  <li><b>Power ECU</b> — STM32F105 bare-metal: BQ34Z100-R2 fuel gauge over I2C, power and lighting control commanded over CAN.</li>
-  <li>Layered <b>App / Components / Platform</b> structure; HAL and peripheral callbacks isolated in the Platform layer.</li>
-</ul>
-<figure class="ph"><!-- <img src="../img/ecu-architecture.png" alt="Architecture diagram"> -->[ Diagram: system architecture ]</figure>
-
-<h2><span class="n">03</span> / What I built</h2>
-<ul>
-  <li>UART DMA transport with COBS framing and CRC for reliable PC communication.</li>
-  <li>CAN1/CAN2 messaging and SPI drivers for IMU and EEPROM.</li>
-  <li>External watchdog (TPS3850), degraded-mode startup and centralized fault handling.</li>
-  <li>Fuel-gauge telemetry, configuration and calibration with Data Flash transactions and readback verification.</li>
-  <li>Host-side unit tests built with CMake.</li>
-</ul>
-
-<h2><span class="n">04</span> / Result</h2>
-<p class="result">Both ECUs brought up and tested on target hardware.</p>
-
-<footer><span>Side project · source code is not public</span><span><a href="../index.html">All projects</a> · <a href="../cv.pdf">CV</a></span></footer>
-</div>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Multi-MCU ECU system: STM32F413 FreeRTOS core ECU and STM32F105 bare-metal power ECU over CAN, with UART DMA, COBS framing and fault handling."><title>Multi-MCU ECU system — Phan Huu Dat</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Phan Huu Dat"><meta property="og:title" content="Multi-MCU ECU system — Phan Huu Dat"><meta property="og:description" content="Multi-MCU ECU system: STM32F413 FreeRTOS core ECU and STM32F105 bare-metal power ECU over CAN, with UART DMA, COBS framing and fault handling."><meta property="og:url" content="https://datphanhuu99.github.io/portfolio/projects/ecu.html"><meta property="og:image" content="https://datphanhuu99.github.io/portfolio/repo-pages/img/ecu-hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Multi-MCU ECU system — Phan Huu Dat"><meta name="twitter:description" content="Multi-MCU ECU system: STM32F413 FreeRTOS core ECU and STM32F105 bare-metal power ECU over CAN, with UART DMA, COBS framing and fault handling."><meta name="twitter:image" content="https://datphanhuu99.github.io/portfolio/repo-pages/img/ecu-hero.jpg">
+<script>(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get('theme'),s=q||localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.theme=s})()</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../site.css"></head>
+<body><header class="top"><nav class="wrap"><a class="brand" href="../index.html"><b>D</b>Phan Huu Dat</a><div class="nr"><a class="lk" href="../index.html#work">Work</a><a class="lk" href="../index.html#open-source">Side projects</a><a class="lk" href="../index.html#experience">Experience</a><a class="btn sm" href="../cv.pdf">CV <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a><button class="ico theme" type="button" aria-label="Switch theme"><span class="moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg></span><span class="sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span></button></div></nav><div class="sn"><a href="../index.html#work">Work</a><a href="../index.html#open-source">Side projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></div></header>
+<main class="wrap cs"><div class="intro"><div class="k">Case study 01 · Firmware</div><h1>Multi-MCU ECU system</h1><ul class="tags"><li>STM32F413</li><li>STM32F105</li><li>FreeRTOS</li><li>CAN</li><li>UART</li><li>SPI</li><li>I2C</li></ul></div>
+<h2><i>01</i>Problem</h2><div class="body"><p>A vehicle platform needed a core controller to coordinate sensors, storage and PC communication, plus a separate power controller to monitor the battery and switch power and lighting — both robust to communication errors and faults.</p></div>
+<h2><i>02</i>Architecture</h2><div class="body"><ul class="pts">
+<li><b>ECU Core</b> — STM32F413 on CMSIS-RTOS2/FreeRTOS: task scheduling, PC serial link, dual CAN, IMU, EEPROM storage and application health monitoring.</li>
+<li><b>Power ECU</b> — STM32F105 bare-metal: BQ34Z100-R2 fuel gauge over I2C, power and lighting control commanded over CAN.</li>
+<li>Layered <b>App / Components / Platform</b> structure; HAL and peripheral callbacks isolated in the Platform layer.</li></ul></div>
+<figure class="fig"><svg viewBox="0 0 520 300" class="viz" role="img" aria-label="Two ECUs on a CAN bus"><g font-family="JetBrains Mono,monospace" font-size="12"><g><rect x="16" y="20" width="200" height="236" rx="12" class="bx"/><text x="32" y="46" class="t1" font-weight="700">STM32F413</text><text x="32" y="62" class="t3" font-size="10">Core ECU · FreeRTOS</text><rect x="32" y="80" width="168" height="40" rx="7" class="l1"/><text x="44" y="105" class="t1">App</text><rect x="32" y="130" width="168" height="40" rx="7" class="l2"/><text x="44" y="155" class="t1">Components</text><rect x="32" y="180" width="168" height="40" rx="7" class="l3"/><text x="44" y="205" class="t1">Platform</text><text x="32" y="242" class="t3" font-size="10">UART DMA · COBS · SPI</text></g><g><rect x="304" y="20" width="200" height="236" rx="12" class="bx"/><text x="320" y="46" class="t1" font-weight="700">STM32F105</text><text x="320" y="62" class="t3" font-size="10">Power ECU · bare-metal</text><rect x="320" y="80" width="168" height="40" rx="7" class="l1"/><text x="332" y="105" class="t1">Power / lighting</text><rect x="320" y="130" width="168" height="40" rx="7" class="l2"/><text x="332" y="155" class="t1">Fuel gauge · I2C</text><rect x="320" y="180" width="168" height="40" rx="7" class="l3"/><text x="332" y="205" class="t1">Watchdog · faults</text><text x="320" y="242" class="t3" font-size="10">CAN controlled</text></g><path d="M216 138H304" class="ln" stroke-width="3"/><path d="M216 150H304" class="ln" stroke-width="3" opacity=".45"/><text x="260" y="128" text-anchor="middle" class="ac" font-weight="700" font-size="11">CAN</text></g></svg><figcaption>System architecture: two ECUs on a CAN bus</figcaption></figure>
+<h2><i>03</i>What I built</h2><div class="body"><ul class="pts">
+<li>UART DMA transport with COBS framing and CRC for reliable PC communication.</li>
+<li>CAN1/CAN2 messaging and SPI drivers for IMU and EEPROM.</li>
+<li>External watchdog (TPS3850), degraded-mode startup and centralized fault handling.</li>
+<li>Fuel-gauge telemetry, configuration and calibration with Data Flash transactions and readback verification.</li>
+<li>Host-side unit tests built with CMake.</li></ul></div>
+<h2><i>04</i>Result</h2><div class="body"><p class="result">Both ECUs brought up and tested on target hardware.</p></div><nav class="pn" aria-label="Case studies"><span></span><a class="nx" href="foc.html"><small>Next →</small><b>FOC motor control</b></a></nav>
+<p class="note" style="color:var(--mu);font-size:14px;margin-top:40px">Side project · source code is not public</p>
+<div class="contact" id="contact"><h2>Let's build something reliable.</h2><p>Get in touch about embedded and robotics work. The <a href="../cv.pdf">CV</a> has the full details; company project source code is not public.</p><div class="cta"><a class="btn" href="mailto:datphanhuu99@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Email</a><a class="btn g" href="https://www.linkedin.com/in/dat-phan-huu-b6375b273/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v10M6 5.2v.1M10 19V9m0 4c0-2.2 1.5-4 3.8-4S18 10.8 18 13v6"/></svg> LinkedIn</a></div></div>
+<footer><span>© 2026 Phan Huu Dat · Dong Nai, Vietnam</span><span><a href="https://www.linkedin.com/in/dat-phan-huu-b6375b273/">LinkedIn</a> · <a href="https://github.com/datphanhuu99">GitHub</a></span></footer>
+</main><script>document.querySelectorAll('.theme').forEach(function(b){b.onclick=function(){var r=document.documentElement,n=r.dataset.theme=='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}})</script></body></html>

@@ -1,41 +1,19 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ECU configuration &amp; diagnostic tools — Phan Huu Dat</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body class="detail">
-<div class="wrap">
-<a class="back" href="../index.html">← All projects</a>
-
-<header>
-  <h1>ECU configuration &amp; diagnostic tools</h1>
-  <ul class="tags"><li>Python</li><li>Textual</li><li>FastAPI</li><li>React/TypeScript</li><li>PostgreSQL</li><li>Docker</li></ul>
-</header>
-
-<h2><span class="n">01</span> / Problem</h2>
-<p>Developing and debugging firmware is slow when every message must be hand-crafted. These tools make ECU communication visible and configurable.</p>
-
-<h2><span class="n">02</span> / UART diagnostic TUI</h2>
-<ul>
-  <li>Terminal UI (Python/Textual) with UART TX/RX, timestamped logs and presets.</li>
-  <li>Messages defined in YAML: forms are generated automatically and payloads packed/parsed with enum mapping.</li>
-  <li>COBS + CRC16 frame codec shared with the firmware protocol.</li>
-</ul>
-<figure class="ph"><!-- <img src="../img/uart-tui.png" alt="UART TUI screenshot"> -->[ Screenshot: UART TUI ]</figure>
-
-<h2><span class="n">03</span> / Configuration &amp; telemetry web platform</h2>
-<ul>
-  <li>Backend: FastAPI, Pydantic, SQLModel, pyserial; PostgreSQL.</li>
-  <li>Frontend: React, TypeScript, Vite; deployed with Docker Compose.</li>
-</ul>
-<figure class="ph"><!-- <img src="../img/web-platform.png" alt="Web platform screenshot"> -->[ Screenshot: web platform ]</figure>
-
-<footer><span>Side project · source code is not public</span><span><a href="../index.html">All projects</a> · <a href="../cv.pdf">CV</a></span></footer>
-</div>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ECU configuration and diagnostic tools: a YAML-driven UART diagnostic TUI with COBS/CRC16 codec and a FastAPI/React web platform for configuration and telemetry."><title>ECU configuration &amp; diagnostic tools — Phan Huu Dat</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Phan Huu Dat"><meta property="og:title" content="ECU configuration &amp; diagnostic tools — Phan Huu Dat"><meta property="og:description" content="ECU configuration and diagnostic tools: a YAML-driven UART diagnostic TUI with COBS/CRC16 codec and a FastAPI/React web platform for configuration and telemetry."><meta property="og:url" content="https://datphanhuu99.github.io/portfolio/projects/tools.html"><meta property="og:image" content="https://datphanhuu99.github.io/portfolio/repo-pages/img/ecu-hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ECU configuration &amp; diagnostic tools — Phan Huu Dat"><meta name="twitter:description" content="ECU configuration and diagnostic tools: a YAML-driven UART diagnostic TUI with COBS/CRC16 codec and a FastAPI/React web platform for configuration and telemetry."><meta name="twitter:image" content="https://datphanhuu99.github.io/portfolio/repo-pages/img/ecu-hero.jpg">
+<script>(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get('theme'),s=q||localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.theme=s})()</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../site.css"></head>
+<body><header class="top"><nav class="wrap"><a class="brand" href="../index.html"><b>D</b>Phan Huu Dat</a><div class="nr"><a class="lk" href="../index.html#work">Work</a><a class="lk" href="../index.html#open-source">Side projects</a><a class="lk" href="../index.html#experience">Experience</a><a class="btn sm" href="../cv.pdf">CV <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a><button class="ico theme" type="button" aria-label="Switch theme"><span class="moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg></span><span class="sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span></button></div></nav><div class="sn"><a href="../index.html#work">Work</a><a href="../index.html#open-source">Side projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></div></header>
+<main class="wrap cs"><div class="intro"><div class="k">Case study 03 · Tooling</div><h1>ECU configuration &amp; diagnostic tools</h1><ul class="tags"><li>Python</li><li>Textual</li><li>FastAPI</li><li>React/TypeScript</li><li>PostgreSQL</li><li>Docker</li></ul></div>
+<h2><i>01</i>Problem</h2><div class="body"><p>Developing and debugging firmware is slow when every message must be hand-crafted. These tools make ECU communication visible and configurable.</p></div>
+<h2><i>02</i>UART diagnostic TUI</h2><div class="body"><ul class="pts">
+<li>Terminal UI (Python/Textual) with UART TX/RX, timestamped logs and presets.</li>
+<li>Messages defined in YAML: forms are generated automatically and payloads packed/parsed with enum mapping.</li>
+<li>COBS + CRC16 frame codec shared with the firmware protocol.</li></ul></div>
+<h2><i>03</i>Configuration &amp; telemetry web platform</h2><div class="body"><ul class="pts">
+<li>Backend: FastAPI, Pydantic, SQLModel, pyserial; PostgreSQL.</li>
+<li>Frontend: React, TypeScript, Vite; deployed with Docker Compose.</li></ul></div>
+<div class="figs"><figure class="fig"><img src="../repo-pages/img/ecu-hero.jpg" alt="Web platform console log with RX telemetry frames" loading="lazy"><figcaption>Console log with decoded RX telemetry</figcaption></figure><figure class="fig"><img src="../repo-pages/img/ecu-watch.jpg" alt="Telemetry panel with rpm, temp and bit-field flags" loading="lazy"><figcaption>Telemetry panel with bit-field flags</figcaption></figure></div><nav class="pn" aria-label="Case studies"><a class="pv" href="foc.html"><small>← Previous</small><b>FOC motor control</b></a><span></span></nav>
+<p class="note" style="color:var(--mu);font-size:14px;margin-top:40px">Side project · source code is not public</p>
+<div class="contact" id="contact"><h2>Let's build something reliable.</h2><p>Get in touch about embedded and robotics work. The <a href="../cv.pdf">CV</a> has the full details; company project source code is not public.</p><div class="cta"><a class="btn" href="mailto:datphanhuu99@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Email</a><a class="btn g" href="https://www.linkedin.com/in/dat-phan-huu-b6375b273/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v10M6 5.2v.1M10 19V9m0 4c0-2.2 1.5-4 3.8-4S18 10.8 18 13v6"/></svg> LinkedIn</a></div></div>
+<footer><span>© 2026 Phan Huu Dat · Dong Nai, Vietnam</span><span><a href="https://www.linkedin.com/in/dat-phan-huu-b6375b273/">LinkedIn</a> · <a href="https://github.com/datphanhuu99">GitHub</a></span></footer>
+</main><script>document.querySelectorAll('.theme').forEach(function(b){b.onclick=function(){var r=document.documentElement,n=r.dataset.theme=='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}})</script></body></html>

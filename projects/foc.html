@@ -1,38 +1,18 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FOC motor control — Phan Huu Dat</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body class="detail">
-<div class="wrap">
-<a class="back" href="../index.html">← All projects</a>
-
-<header>
-  <h1>FOC motor control</h1>
-  <ul class="tags"><li>STM32G431</li><li>AS5047P encoder</li><li>SPI DMA</li></ul>
-</header>
-
-<h2><span class="n">01</span> / Problem</h2>
-<p>Smooth, closed-loop control of a BLDC/PMSM motor with an absolute magnetic encoder, with safe behavior when sensor data goes bad.</p>
-<figure class="ph"><!-- <img src="../img/foc-bench.jpg" alt="FOC test bench"> -->[ Photo / video: motor test bench ]</figure>
-
-<h2><span class="n">02</span> / What I built</h2>
-<ul>
-  <li>Current control loop at a nominal 16 kHz; encoder sampling over SPI DMA at a nominal 10 kHz.</li>
-  <li>Forced-angle current control and electrical-angle calibration.</li>
-  <li>Encoder-feedback speed control and cogging-torque feed-forward compensation.</li>
-  <li>Data validity and freshness checks, bounded service routines and fault-triggered PWM shutdown.</li>
-</ul>
-
-<h2><span class="n">03</span> / Result</h2>
-<p class="result">Runs on target hardware; development is ongoing.</p>
-
-<footer><span>Side project · source code is not public</span><span><a href="../index.html">All projects</a> · <a href="../cv.pdf">CV</a></span></footer>
-</div>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="FOC motor control: STM32G431 firmware with a 16 kHz current loop, AS5047P encoder over SPI DMA, calibration, speed control and fault-triggered PWM shutdown."><title>FOC motor control — Phan Huu Dat</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Phan Huu Dat"><meta property="og:title" content="FOC motor control — Phan Huu Dat"><meta property="og:description" content="FOC motor control: STM32G431 firmware with a 16 kHz current loop, AS5047P encoder over SPI DMA, calibration, speed control and fault-triggered PWM shutdown."><meta property="og:url" content="https://datphanhuu99.github.io/portfolio/projects/foc.html"><meta property="og:image" content="https://datphanhuu99.github.io/portfolio/repo-pages/img/ecu-hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="FOC motor control — Phan Huu Dat"><meta name="twitter:description" content="FOC motor control: STM32G431 firmware with a 16 kHz current loop, AS5047P encoder over SPI DMA, calibration, speed control and fault-triggered PWM shutdown."><meta name="twitter:image" content="https://datphanhuu99.github.io/portfolio/repo-pages/img/ecu-hero.jpg">
+<script>(function(){var r=document.documentElement,q=new URLSearchParams(location.search).get('theme'),s=q||localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.theme=s})()</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../site.css"></head>
+<body><header class="top"><nav class="wrap"><a class="brand" href="../index.html"><b>D</b>Phan Huu Dat</a><div class="nr"><a class="lk" href="../index.html#work">Work</a><a class="lk" href="../index.html#open-source">Side projects</a><a class="lk" href="../index.html#experience">Experience</a><a class="btn sm" href="../cv.pdf">CV <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a><button class="ico theme" type="button" aria-label="Switch theme"><span class="moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg></span><span class="sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span></button></div></nav><div class="sn"><a href="../index.html#work">Work</a><a href="../index.html#open-source">Side projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></div></header>
+<main class="wrap cs"><div class="intro"><div class="k">Case study 02 · Motor control</div><h1>FOC motor control</h1><ul class="tags"><li>STM32G431</li><li>AS5047P encoder</li><li>SPI DMA</li></ul></div>
+<h2><i>01</i>Problem</h2><div class="body"><p>Smooth, closed-loop control of a BLDC/PMSM motor with an absolute magnetic encoder, with safe behavior when sensor data goes bad.</p></div>
+<figure class="fig"><svg viewBox="0 0 520 300" class="viz" role="img" aria-label="FOC control loop"><g font-family="JetBrains Mono,monospace" font-size="12"><rect x="16" y="40" width="130" height="52" rx="9" class="bx"/><text x="81" y="62" text-anchor="middle" class="t1" font-weight="700">AS5047P</text><text x="81" y="79" text-anchor="middle" class="t3" font-size="10">encoder · SPI DMA</text><rect x="195" y="40" width="130" height="52" rx="9" class="l1"/><text x="260" y="62" text-anchor="middle" class="t1" font-weight="700">Angle</text><text x="260" y="79" text-anchor="middle" class="t3" font-size="10">calibrated · fresh</text><rect x="374" y="40" width="130" height="52" rx="9" class="l2"/><text x="439" y="62" text-anchor="middle" class="t1" font-weight="700">Speed</text><text x="439" y="79" text-anchor="middle" class="t3" font-size="10">+ cogging FF</text><rect x="374" y="170" width="130" height="64" rx="9" class="l3"/><text x="439" y="196" text-anchor="middle" class="t1" font-weight="700">Current loop</text><text x="439" y="214" text-anchor="middle" class="ac" font-size="11" font-weight="700">16 kHz</text><rect x="195" y="176" width="130" height="52" rx="9" class="bx"/><text x="260" y="198" text-anchor="middle" class="t1" font-weight="700">PWM</text><text x="260" y="215" text-anchor="middle" class="t3" font-size="10">fault → shutdown</text><rect x="16" y="176" width="130" height="52" rx="9" class="bx"/><text x="81" y="198" text-anchor="middle" class="t1" font-weight="700">Motor</text><text x="81" y="215" text-anchor="middle" class="t3" font-size="10">STM32G431</text><g class="ln" fill="none" stroke-width="2"><path d="M146 66H195"/><path d="M325 66H374"/><path d="M439 92V170"/><path d="M374 202H325"/><path d="M195 202H146"/></g><g class="ac" fill="currentColor"><path d="M195 66l-7-4v8z"/><path d="M374 66l-7-4v8z"/><path d="M439 170l-4-7h8z"/><path d="M325 202l7-4v8z"/><path d="M146 202l7-4v8z"/></g></g></svg><figcaption>Control chain: encoder, angle, speed, current loop, PWM, motor</figcaption></figure>
+<h2><i>02</i>What I built</h2><div class="body"><ul class="pts">
+<li>Current control loop at a nominal 16 kHz; encoder sampling over SPI DMA at a nominal 10 kHz.</li>
+<li>Forced-angle current control and electrical-angle calibration.</li>
+<li>Encoder-feedback speed control and cogging-torque feed-forward compensation.</li>
+<li>Data validity and freshness checks, bounded service routines and fault-triggered PWM shutdown.</li></ul></div>
+<h2><i>03</i>Result</h2><div class="body"><p class="result">Runs on target hardware; development is ongoing.</p></div><nav class="pn" aria-label="Case studies"><a class="pv" href="ecu.html"><small>← Previous</small><b>Multi-MCU ECU system</b></a><a class="nx" href="tools.html"><small>Next →</small><b>ECU configuration &amp; diagnostic tools</b></a></nav>
+<p class="note" style="color:var(--mu);font-size:14px;margin-top:40px">Side project · source code is not public</p>
+<div class="contact" id="contact"><h2>Let's build something reliable.</h2><p>Get in touch about embedded and robotics work. The <a href="../cv.pdf">CV</a> has the full details; company project source code is not public.</p><div class="cta"><a class="btn" href="mailto:datphanhuu99@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Email</a><a class="btn g" href="https://www.linkedin.com/in/dat-phan-huu-b6375b273/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v10M6 5.2v.1M10 19V9m0 4c0-2.2 1.5-4 3.8-4S18 10.8 18 13v6"/></svg> LinkedIn</a></div></div>
+<footer><span>© 2026 Phan Huu Dat · Dong Nai, Vietnam</span><span><a href="https://www.linkedin.com/in/dat-phan-huu-b6375b273/">LinkedIn</a> · <a href="https://github.com/datphanhuu99">GitHub</a></span></footer>
+</main><script>document.querySelectorAll('.theme').forEach(function(b){b.onclick=function(){var r=document.documentElement,n=r.dataset.theme=='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}})</script></body></html>
