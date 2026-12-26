@@ -299,7 +299,7 @@
   "steps": [
    [
     "Install",
-    "Open the .deb in the software installer, or run the install script from source."
+    "Add the apt repository once, then run sudo apt install qkit. Updates come with apt upgrade."
    ],
    [
     "Open QKit",
